@@ -430,3 +430,10 @@ html, body, #root { background: #fff !important; }
     height: 24px;
   }
 }
+
+// --- Layouts por defecto (antes en el fork: base-container/components/default-layout)
+// El encabezado «Start learning with …» no se muestra en EMI. Solo los layouts por
+// defecto usan h1.text-white; los de /welcome no, así que no se ven afectados.
+#root .layout h1.text-white {
+  display: none !important;
+}
