@@ -23,7 +23,7 @@ def override_all_mfes(mfes):
         "authn":{
             "repository": "https://github.com/aprendemx/emi-frontend-app-authn.git",
             "port": 2000,
-            "version": "2175cd1c97c0f1e38f1c9eb99e79d12abddf816d",
+            "version": "2e806794893b0da8bb99973d0a0c2581f23d642e",
         },
     }
 
