@@ -2,7 +2,7 @@ import os
 from tutor import hooks
 
 # EMI: estilos para MFEs sin fork (account y discussions) y para los estilos
-# de authn, que salieron de su fork.
+# de authn y learning, que salieron de sus forks.
 # Antes de compilar, el patch escribe src/_emi.scss y lo importa al final de
 # src/index.scss, para que sus reglas ganen a las de upstream. Los estilos
 # viven como .scss en mfe-estilos/.
@@ -17,6 +17,8 @@ HOJAS = {
     "account": ["encabezado.scss", "account.scss"],
     "discussions": ["encabezado.scss", "discussions.scss"],
     "authn": ["authn.scss"],
+    # learning tampoco lleva encabezado.scss: learning.scss trae su propio estilo del encabezado.
+    "learning": ["learning.scss"],
 }
 
 for app, hojas in HOJAS.items():
