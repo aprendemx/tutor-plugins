@@ -3,9 +3,11 @@ from tutor import hooks
 from tutormfe.hooks import PLUGIN_SLOTS
 
 # EMI: estilos para MFEs sin fork (account y discussions) y para los estilos
-# de authn y learning, que salieron de sus forks.
-# Antes de compilar, el patch escribe src/_emi.scss y lo importa al final de
-# src/index.scss, para que sus reglas ganen a las de upstream. Los estilos
+# de authn, learning y learner-dashboard, que salieron de sus forks.
+# Antes de compilar, el patch escribe src/_emi.scss y lo importa al final de la
+# hoja raíz del MFE (src/index.scss, salvo lo que diga ENTRADA), para que sus
+# reglas ganen a las de upstream. Si la hoja raíz no existe, el build falla en
+# lugar de dejar los estilos fuera sin avisar. Los estilos
 # viven como .scss en mfe-estilos/.
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mfe-estilos")
 
@@ -20,13 +22,21 @@ HOJAS = {
     "authn": ["authn.scss"],
     # learning tampoco lleva encabezado.scss: learning.scss trae su propio estilo del encabezado.
     "learning": ["learning.scss"],
+    "learner-dashboard": ["learner-dashboard.scss"],
 }
+
+# Hoja raíz donde se importa _emi.scss. learner-dashboard no tiene src/index.scss:
+# su hoja principal es src/App.scss (la importa App.jsx).
+ENTRADA = {"learner-dashboard": "App.scss"}
 
 for app, hojas in HOJAS.items():
     css = "\n".join(leer(h) for h in hojas)
     patch = (
-        'COPY <<"EMI_EOF" /openedx/app/src/_emi.scss\n' + css + "\nEMI_EOF\n"
-        + "RUN printf '\\n@import \"./emi\";\\n' >> /openedx/app/src/index.scss\n"
+        # Tutor renderiza los patches con Jinja: {% raw %} evita que una secuencia
+        # como {{ o {# dentro del SCSS (aunque sea en un comentario) rompa el build.
+        'COPY <<"EMI_EOF" /openedx/app/src/_emi.scss\n'
+        + "{% raw %}" + css + "{% endraw %}" + "\nEMI_EOF\n"
+        + "RUN test -f /openedx/app/src/{0} && printf '\\n@import \"./emi\";\\n' >> /openedx/app/src/{0}\n".format(ENTRADA.get(app, "index.scss"))
     )
     hooks.Filters.ENV_PATCHES.add_item(("mfe-dockerfile-pre-npm-build-" + app, patch))
 
@@ -46,12 +56,12 @@ PLUGIN_SLOTS.add_items([
     ),
 ])
 
-# Sin pie de página en learning. Indigo inserta su pie en este slot; se vacía en
+# Sin pie de página en learning ni en learner-dashboard. Indigo inserta su pie en este slot; se vacía en
 # runtime-final, que corre al último, para no depender del orden de los plugins.
 hooks.Filters.ENV_PATCHES.add_item((
     "mfe-env-config-runtime-final",
     """
-    if (process.env.APP_ID == 'learning') {
+    if (['learning', 'learner-dashboard'].includes(process.env.APP_ID)) {
       config.pluginSlots['org.openedx.frontend.layout.footer.v1'] = { keepDefault: false, plugins: [] };
     }""",
 ))

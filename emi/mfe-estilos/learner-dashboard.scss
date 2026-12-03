@@ -1,0 +1,599 @@
+// EMI: estilos del MFE de learner-dashboard sobre el de upstream (Ulmo).
+// mfe_estilos escribe este archivo como src/_emi.scss y lo importa al final de
+// src/index.scss. Contiene solo lo que EMI cambia o agrega: no copiar reglas de
+// upstream aquí, o al actualizar de versión pisarían las nuevas.
+// Extraído del fork emi-frontend-app-learner-dashboard contra release/ulmo.4.
+// Se quedan en el fork, con sus componentes, los estilos de Certificates
+// (CertificatesComponent.scss). El banner y las pestañas los dibuja todavía el
+// DashboardLayout del fork, pero sus estilos ya viven aquí.
+
+// ===== Encabezado (antes en containers/LearnerDashboardHeader/index.scss)
+
+.nav-small-menu {
+  > * {
+    border-top: 1px solid #ffff !important
+  }
+}
+
+.logo,
+.logo img {
+  height: 50px !important;
+  width: auto !important;
+}
+.site-header-desktop {
+  background-color: #5a122c !important;
+  height: 90px !important;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link,
+.nav-link:visited,
+.nav-link:active,
+.nav-link.active {
+  color: #fff !important;
+}
+
+.site-header-mobile {
+  background-color: #5a122c !important;
+  color: #fff !important;
+  min-height: 40px !important;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Ocultar el botón de cambio de tema en todos los dispositivos
+.theme-toggle-button,
+.mr-3:has(.theme-toggle-button) {
+  display: none !important;
+}
+
+// Estilos específicos para el menú móvil solamente
+// Mover hamburguesa al lado derecho
+.site-header-mobile .menu button.menu-trigger,
+header.site-header-mobile .menu button.menu-trigger {
+  order: 2 !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  background-color: transparent !important;
+  border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+// Mover el logo al inicio
+.site-header-mobile .logo-holder,
+header.site-header-mobile .logo-holder {
+  order: 1 !important;
+  margin-right: auto !important;
+}
+
+// Contenedor principal del header móvil
+.site-header-mobile .nav,
+header.site-header-mobile .nav {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+// Estilos para el menú expandido (cuando se abre la hamburguesa) - SOLO MÓVIL
+.site-header-mobile .menu-content,
+header.site-header-mobile .menu-content {
+  background-color: #ffffff !important; // Fondo blanco
+  width: 100% !important;
+  border: 1px solid #e0e0e0 !important; // Borde sutil
+  
+  // Links del menú - SOLO dentro del menu-content móvil
+  .nav-link,
+  .nav-link:visited,
+  .nav-link:active,
+  .nav-link:focus,
+  a {
+    color: #000000 !important; // Texto negro
+    background-color: transparent !important;
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    text-decoration: none !important;
+    display: block !important;
+    
+    &:hover {
+      background-color: #f5f5f5 !important; // Gris claro para hover
+      color: #000000 !important;
+    }
+  }
+  
+  // Elementos de menú secundario
+  .dropdown-menu {
+    background-color: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    
+    .dropdown-item,
+    .dropdown-item:visited,
+    .dropdown-item:active {
+      color: #000000 !important;
+      background-color: transparent !important;
+      
+      &:hover,
+      &:focus {
+        background-color: #f5f5f5 !important;
+        color: #000000 !important;
+      }
+    }
+  }
+  
+  // Lista de navegación dentro del menú móvil
+  .nav-item {
+    .nav-link,
+    .nav-link:visited,
+    .nav-link:active,
+    .nav-link:focus {
+      color: #000000 !important;
+      background-color: transparent !important;
+      
+      &:hover {
+        background-color: #f5f5f5 !important;
+        color: #000000 !important;
+      }
+    }
+  }
+}
+
+// ===== Panel: banner y pestañas (antes en containers/Dashboard/index.scss)
+
+// ---- EMI: panel del alumno (sobrescribe a Ulmo) ----
+
+// -----------------------------------
+// Variables
+// -----------------------------------
+$color-dorado: #B17A2A;
+$gutter: var(--pgn-spacing-spacer-4);
+
+// -----------------------------------
+// Banner con glassmorphism & gradiente
+// -----------------------------------
+.dashboard-banner-bg {
+  --gradient-overlay: linear-gradient(
+    to right,
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.1) 50%,
+    rgba(0,0,0,0.4)
+  );
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/5;
+  height: 170px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--banner-bg-url);
+    background-size: cover;
+    background-position: center;
+    filter: blur(1.5rem) brightness(0.7);
+    transform: scale(1.1);
+    z-index: 1;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-overlay);
+    z-index: 2;
+  }
+}
+
+// -----------------------------------
+// Logo EMI
+// -----------------------------------
+.dashboard-logo {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  max-width: 25%;
+  z-index: 3;
+  opacity: 0.9;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+
+  &:hover {
+    transform: translateX(-50%) scale(1.05);
+    opacity: 1;
+  }
+}
+
+// -----------------------------------
+// Usuario (info del banner)
+// -----------------------------------
+.user-info-banner {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+}
+.user-avatar {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+  background-color: #eee;
+  margin-right: 1rem;
+}
+.user-text {
+  color: #fff;
+  line-height: 1.2;
+  .user-name { font-size: 1.125rem; font-weight: 600; }
+  .user-email { font-size: 0.875rem; opacity: 0.8; }
+}
+
+// -----------------------------------
+// Contenedor principal
+// -----------------------------------
+.dashboard-content-container {
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+}
+
+// -----------------------------------
+// Columnas de contenido
+// -----------------------------------
+.course-list-column {
+  padding: 0 $gutter;
+}
+
+// -----------------------------------
+// Loading spinner
+// -----------------------------------
+.course-list-loading {
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+// -----------------------------------
+// Navegación de tabs
+// -----------------------------------
+.dashboard-tabs {
+  display: flex;
+  gap: $gutter;
+  margin: 2rem 0 1.5rem;
+  flex-wrap: wrap;
+}
+.dashboard-tab {
+  background: transparent;
+  border: 2px solid $color-dorado;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-dorado;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover { background: rgba($color-dorado,0.1); }
+  &.active { background: $color-dorado; color: #fff; }
+}
+
+// -----------------------------------
+// Placeholder
+// -----------------------------------
+.dashboard-placeholder {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  background: #fafafa;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+}
+
+// En el fork, este bloque de celular (@media --pgn-size-breakpoint-max-width-sm)
+// nunca se aplicaba: Dashboard/index.scss se compilaba sin las custom media de
+// Paragon y la regla quedaba inválida. Aquí sí se resolvería, así que se deja
+// comentado para no cambiar lo que se ve. Pendiente: decidir si se activa.
+// @media (--pgn-size-breakpoint-max-width-sm) {
+//   .dashboard-banner-bg { height: 200px; }
+//   .dashboard-logo { width: 100px; }
+//   .course-list-column { padding: 0 var(--pgn-spacing-spacer-2); }
+//   .detail-item .detail-text { font-size: 0.85rem; }
+// }
+
+// EMI: vista sin cursos (antes, estilos en línea en NoCoursesView)
+#no-courses-content-view {
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  margin: 2rem !important;          // gana a la utilidad mb-4.5 de Paragon
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+
+  img { filter: brightness(1.2) saturate(1.1); margin-bottom: 2rem; }
+
+  .h1 {
+    color: #5a122c; text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+    text-align: center; margin-bottom: 1.5rem; font-size: 2.5rem; font-weight: 700;
+  }
+
+  p {
+    color: #8b1538; text-align: center; font-size: 1.2rem; margin-bottom: 2rem;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8); max-width: 500px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, rgba(90, 18, 44, 0.9), rgba(90, 18, 44, 1)) !important;
+    border: 1px solid rgba(90, 18, 44, 1) !important;
+    color: white !important;
+    border-radius: 16px; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600;
+    box-shadow: 0 4px 15px rgba(90, 18, 44, 0.4);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transition: all 0.3s ease; text-decoration: none;
+
+    &:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(90, 18, 44, 0.6); }
+  }
+}
+
+// ===== Tarjeta de curso (antes en containers/CourseCard/CourseCard.scss)
+
+// ---- EMI: estilo de las tarjetas (sobrescribe a Ulmo) ----
+
+.course-card {
+  width: 360px;
+  flex-shrink: 0;
+  margin: 0 auto 2rem;
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    > .d-flex {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+
+      .pgn__card-wrapper-image-cap.vertical {
+        flex: 0 0 320px;
+        height: 320px;
+        max-height: 320px;
+        position: relative;
+        overflow: hidden;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(90, 18, 44, 0.05) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(90, 18, 44, 0.05) 100%);
+          z-index: 1;
+        }
+        
+        img {
+          object-fit: cover;
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .pgn__card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 1.5rem 1.2rem;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+
+        .pgn__card-header-content {
+          margin-bottom: 0.5rem;
+        }
+
+        .pgn__card-header-title-md {
+          min-height: 3rem;
+          display: flex;
+          align-items: flex-end;
+          margin-bottom: 0.5rem;
+          
+          h3 .course-card-title {
+            color: #5a122c !important;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            text-decoration: none;
+            
+            &:hover {
+              color: #b17a2a !important;
+              text-shadow: 0 2px 8px rgba(177, 122, 42, 0.5);
+            }
+          }
+        }
+
+        .pgn__card-section {
+          flex: 1 1 auto;
+          overflow: hidden;
+          margin-bottom: 0.5rem;
+          
+          span {
+            color: #8b1538 !important;
+            font-size: 0.9rem;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+          }
+        }
+
+        .pgn__card-footer.vertical {
+          flex: 0 0 auto;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+
+          .pgn__action-row {
+            margin-top: 1rem;
+            white-space: nowrap;
+            
+            .btn {
+              background: rgba(90, 18, 44, 0.9);
+              border: 1px solid #5a122c;
+              color: white;
+              font-weight: 600;
+              border-radius: 12px;
+              padding: 0.6rem 1.2rem;
+              transition: all 0.3s ease;
+              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+              
+              &:hover {
+                background: #5a122c;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(90, 18, 44, 0.4);
+              }
+              
+              &.btn-outline-primary {
+                background: rgba(255, 255, 255, 0.1);
+                border-color: rgba(255, 255, 255, 0.3);
+                color: white;
+                
+                &:hover {
+                  background: rgba(255, 255, 255, 0.2);
+                  border-color: rgba(255, 255, 255, 0.5);
+                }
+              }
+            }
+          }
+        }
+        
+        .dropdown .btn {
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: white;
+          border-radius: 8px;
+          
+          &:hover {
+            background: rgba(255, 255, 255, 0.2);
+          }
+        }
+      }
+
+      .course-card-banners > .alert {
+        flex: 0 0 auto;
+        margin-top: auto;
+        border-radius: 0 0 16px 16px;
+        background: rgba(90, 18, 44, 0.9);
+        border: 1px solid #5a122c;
+        color: white;
+        padding: 0.75rem 1.2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        font-weight: 500;
+        
+        a {
+          color: white;
+          text-decoration: underline;
+          font-weight: 600;
+          
+          &:hover {
+            color: rgba(255, 255, 255, 0.8);
+          }
+        }
+      }
+
+      .course-card-verify-ribbon-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        z-index: 2;
+
+        .badge {
+          background: linear-gradient(135deg, #5a122c, #8b1538) !important;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          border-radius: 12px;
+          padding: 0.5rem 1rem;
+          font-weight: 600;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        > img {
+          width: 40px;
+          position: absolute;
+          top: 0;
+          right: 0;
+        }
+      }
+    }
+  }
+}
+
+// ===== Antes estilos en línea (atributo style en el JSX) en containers/CoursesPanel/index.jsx
+
+.course-list-container .course-list-heading-container {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.course-list-container .course-list-title {
+  color: #5a122c;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.course-list-container .course-filter-controls-container {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+// El fork comentaba <CourseFilterControls />: EMI no muestra los filtros.
+.course-list-container .course-filter-controls-container > * {
+  display: none !important;
+}
+
+// ===== Antes en JSX: elementos que el fork quitaba
+
+// MasqueradeBar (containers/LearnerDashboardHeader/index.jsx): se oculta el
+// contenedor con sombra que la envuelve, no solo el formulario.
+div:has(> .masquerade-bar) {
+  display: none !important;
+}
+
+// «Darse de baja» en el menú de la tarjeta (CourseCardMenu/hooks.js).
+// Solo oculta la opción, igual que el fork: no cambia la API de inscripciones.
+[data-testid="unenrollModalToggle"] {
+  display: none !important;
+}
