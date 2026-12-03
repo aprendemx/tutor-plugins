@@ -39,4 +39,10 @@ def override_all_mfes(mfes):
             "version": cfg["version"],
         }
 
+    # tutor-mfe 22 trae el MFE de catálogo y, si está activo, fija
+    # ENABLE_CATALOG_MICROFRONTEND = True: la portada y /courses del LMS
+    # redirigen a él y dejan de usar el index.html del tema. EMI conserva la
+    # portada del tema; adoptar el catálogo es una decisión de producto aparte.
+    mfes.pop("catalog", None)
+
     return mfes
