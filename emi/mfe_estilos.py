@@ -64,8 +64,10 @@ hooks.Filters.ENV_PATCHES.add_item((
     // process.env.APP_ID lo sustituye webpack en los MFEs legados; en las apps de
     // frontend-base (shim de compatibilidad, sin try) process no existe.
     try {
-      if (['learning', 'learner-dashboard'].includes(process.env.APP_ID)) {
-        config.pluginSlots['org.openedx.frontend.layout.footer.v1'] = { keepDefault: false, plugins: [] };
-      }
+      // learning y learner-dashboard: sin pie (como sus forks). Los demás MFEs: el
+      // pie por defecto con el logo de EMI, sin el IndigoFooter (enlaces genéricos
+      // y logos que el tema emi no tiene).
+      const sinPie = ['learning', 'learner-dashboard'].includes(process.env.APP_ID);
+      config.pluginSlots['org.openedx.frontend.layout.footer.v1'] = { keepDefault: !sinPie, plugins: [] };
     } catch (e) { /* frontend-base: no aplica */ }""",
 ))
