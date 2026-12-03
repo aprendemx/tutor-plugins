@@ -8,7 +8,7 @@ def override_all_mfes(mfes):
         "learning": {
             "repository": "https://github.com/aprendemx/emi-frontend-app-learning.git",
             "port": 1997,
-            "version": "8bb822e342c445e39cc973435bc1647f16ae6c62",
+            "version": "4967153eb23dad9150417df8153702a90cb26960",
         },
         "learner-dashboard": {
             "repository": "https://github.com/aprendemx/emi-frontend-app-learner-dashboard.git",
