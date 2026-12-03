@@ -1,5 +1,6 @@
 import os
 from tutor import hooks
+from tutormfe.hooks import PLUGIN_SLOTS
 
 # EMI: estilos para MFEs sin fork (account y discussions) y para los estilos
 # de authn y learning, que salieron de sus forks.
@@ -28,3 +29,29 @@ for app, hojas in HOJAS.items():
         + "RUN printf '\\n@import \"./emi\";\\n' >> /openedx/app/src/index.scss\n"
     )
     hooks.Filters.ENV_PATCHES.add_item(("mfe-dockerfile-pre-npm-build-" + app, patch))
+
+
+# learning: lo que el fork quitaba del JSX, ahora por configuración.
+# Panel lateral de Progreso (estado de la constancia y enlaces relacionados).
+PLUGIN_SLOTS.add_items([
+    (
+        "learning",
+        "org.openedx.frontend.learning.progress_tab_certificate_status_side_panel.v1",
+        "{ op: PLUGIN_OPERATIONS.Hide, widgetId: 'default_contents' }",
+    ),
+    (
+        "learning",
+        "org.openedx.frontend.learning.progress_tab_related_links.v1",
+        "{ op: PLUGIN_OPERATIONS.Hide, widgetId: 'default_contents' }",
+    ),
+])
+
+# Sin pie de página en learning. Indigo inserta su pie en este slot; se vacía en
+# runtime-final, que corre al último, para no depender del orden de los plugins.
+hooks.Filters.ENV_PATCHES.add_item((
+    "mfe-env-config-runtime-final",
+    """
+    if (process.env.APP_ID == 'learning') {
+      config.pluginSlots['org.openedx.frontend.layout.footer.v1'] = { keepDefault: false, plugins: [] };
+    }""",
+))

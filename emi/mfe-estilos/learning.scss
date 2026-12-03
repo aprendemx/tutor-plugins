@@ -358,8 +358,9 @@ main#main-content {
   }
 }
 
-// AlertList con márgenes consistentes
-.alert-list {
+// AlertList con márgenes consistentes (es el primer hijo de <main> en LoadedTabPage;
+// el fork le ponía la clase alert-list, upstream le pone mx-5 mt-3)
+main.d-flex.flex-column.flex-grow-1 > .mx-5.mt-3 {
   margin-left: 5rem !important;
   margin-right: 5rem !important;
   max-width: calc(100vw - 10rem) !important;
@@ -383,7 +384,7 @@ main#main-content {
     max-width: calc(100vw - 6rem) !important;
   }
   
-  .alert-list {
+  main.d-flex.flex-column.flex-grow-1 > .mx-5.mt-3 {
     margin-left: 3rem !important;
     margin-right: 3rem !important;
     max-width: calc(100vw - 6rem) !important;
@@ -412,7 +413,7 @@ main#main-content {
     max-width: calc(100vw - 3rem) !important;
   }
   
-  .alert-list {
+  main.d-flex.flex-column.flex-grow-1 > .mx-5.mt-3 {
     margin-left: 1.5rem !important;
     margin-right: 1.5rem !important;
     max-width: calc(100vw - 3rem) !important;
@@ -445,7 +446,7 @@ main#main-content {
     max-width: calc(100vw - 2rem) !important;
   }
   
-  .alert-list {
+  main.d-flex.flex-column.flex-grow-1 > .mx-5.mt-3 {
     margin-left: 1rem !important;
     margin-right: 1rem !important;
     max-width: calc(100vw - 2rem) !important;
@@ -3010,4 +3011,11 @@ svg {
 
 .btn-icon.btn-icon-primary.btn-icon-sm:hover {
   transform: translateY(-1px) !important;
+}
+
+// ===== CourseTools (barra lateral de la pestaña Curso): EMI no la muestra.
+// Antes el fork hacía que el componente devolviera null. El enlace del tour
+// (#courseHome-launchTourLink) solo existe dentro de esa sección.
+section:has(#courseHome-launchTourLink) {
+  display: none !important;
 }
