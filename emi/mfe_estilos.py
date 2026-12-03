@@ -61,7 +61,29 @@ PLUGIN_SLOTS.add_items([
 hooks.Filters.ENV_PATCHES.add_item((
     "mfe-env-config-runtime-final",
     """
-    if (['learning', 'learner-dashboard'].includes(process.env.APP_ID)) {
-      config.pluginSlots['org.openedx.frontend.layout.footer.v1'] = { keepDefault: false, plugins: [] };
-    }""",
+    // process.env.APP_ID lo sustituye webpack en los MFEs legados; en las apps de
+    // frontend-base (shim de compatibilidad, sin try) process no existe.
+    try {
+      // learning y learner-dashboard: sin pie (como sus forks). Los demás MFEs: el
+      // pie por defecto con el logo de EMI, sin el IndigoFooter (enlaces genéricos
+      // y logos que el tema emi no tiene).
+      const sinPie = ['learning', 'learner-dashboard'].includes(process.env.APP_ID);
+      config.pluginSlots['org.openedx.frontend.layout.footer.v1'] = { keepDefault: !sinPie, plugins: [] };
+    } catch (e) { /* frontend-base: no aplica */ }
+    // Slots que configura Indigo en los MFEs legados. En Ulmo nunca se aplicaron
+    // (el env.config fallaba antes de llegar a ellos), así que lo que EMI muestra
+    // es el contenido por defecto: logo de EMI, sin botón de tema, ayuda y Studio
+    // de upstream. Se fija ese resultado; adoptar algo de Indigo es otra decisión.
+    for (const slot of [
+      'logo_slot',
+      'desktop_secondary_menu_slot',
+      'learning_help_slot',
+      'org.openedx.frontend.layout.studio_header_search_button_slot.v1',
+      'org.openedx.frontend.layout.studio_footer.v1',
+      'org.openedx.frontend.account.additional_profile_fields.v1',
+    ]) {
+      config.pluginSlots[slot] = { keepDefault: true, plugins: [] };
+    }
+    try {
+    } catch (e) { /* frontend-base: no aplica */ }""",
 ))
